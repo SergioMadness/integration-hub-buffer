@@ -1,4 +1,4 @@
-<?php namespace professionalweb\IntegrationHub\IntegrationHubBuffer\Console\Command;
+<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Console\Command;
 
 use Illuminate\Console\Command;
 use Illuminate\Foundation\Bus\DispatchesJobs;

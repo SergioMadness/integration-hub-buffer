@@ -1,5 +1,5 @@
 {
-  "name": "professionalweb/integration-hub-buffer",
+  "name": "cbs/integration-hub-buffer",
   "description": "Event buffer for integration hub",
   "keywords": [
     "laravel",
@@ -22,7 +22,7 @@
     "classmap": [
     ],
     "psr-4": {
-      "professionalweb\\IntegrationHub\\IntegrationHubBuffer\\": "src/"
+      "CBS\\IntegrationHub\\IntegrationHubBuffer\\": "src/"
     }
   },
   "autoload-dev": {
@@ -32,7 +32,7 @@
   "extra": {
     "laravel": {
       "providers": [
-        "professionalweb\\IntegrationHub\\IntegrationHubBuffer\\Providers\\IntegrationHubBufferProvider"
+        "CBS\\IntegrationHub\\IntegrationHubBuffer\\Providers\\IntegrationHubBufferProvider"
       ]
     }
   }
