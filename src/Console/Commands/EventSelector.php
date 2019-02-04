@@ -10,6 +10,20 @@ class EventSelector extends Command
 {
     use DispatchesJobs;
 
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'buffer:start';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Start buffer work';
+
     public function handle(RequestRepository $repository): void
     {
         $offset = 0;

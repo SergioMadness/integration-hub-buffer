@@ -14,7 +14,8 @@
   "prefer-stable": true,
   "require": {
     "php": ">=7.1.3",
-    "illuminate/support": "5.*"
+    "illuminate/support": "5.*",
+    "professionalweb/integration-hub-bitrix24": "dev-feature/user-status-check"
   },
   "require-dev": {
   },
