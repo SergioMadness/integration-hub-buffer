@@ -27,13 +27,15 @@ class EventSelector extends Command
 
     public function handle(RequestRepository $repository, Bitrix24Service $bitrix24Service): void
     {
+        $bitrix24Service->setSettings(config('buffer.bitrix', []));
+
         $offset = 0;
         $offsetNum = 100;
         $userIdsToCheck = config('buffer.managers', []);
         $interval = config('buffer.interval', '');
         if ($this->checkInterval($interval) && !empty($bitrix24Service->filterOnline($userIdsToCheck))) {
             do {
-                $collection = $repository->get(['status' => EvinentData::STATUS_RETRY], ['id' => 'asc'], $offsetNum, $offset);
+                $collection = $repository->get(['status' => EventData::STATUS_RETRY], ['id' => 'asc'], $offsetNum, $offset);
                 $collection->each(function (EventData $model) {
                     $this->dispatch(
                         (new NewRequest($model))
