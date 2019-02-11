@@ -31,7 +31,7 @@ class EventSelector extends Command
         $offsetNum = 100;
         if ($startChecker->check()) {
             do {
-                $collection = $repository->get(['status' => EventData::STATUS_RETRY], ['id' => 'asc'], $offsetNum, $offset);
+                $collection = $repository->get(['status' => EventData::STATUS_NEW], ['id' => 'asc'], $offsetNum, $offset);
                 $collection->each(function (EventData $model) {
                     $this->dispatch(
                         (new NewRequest($model))
