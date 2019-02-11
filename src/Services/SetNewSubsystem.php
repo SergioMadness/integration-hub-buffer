@@ -62,7 +62,7 @@ class SetNewSubsystem implements ISetNewSubsystem
         $model = $this->getRequestRepository()->model($eventData->getId());
         if ($model !== null) {
             $model->setStatus(EventData::STATUS_NEW);
-            $this->getRequestRepository()->save($eventData);
+            $this->getRequestRepository()->save($model);
         }
         exit;
     }
