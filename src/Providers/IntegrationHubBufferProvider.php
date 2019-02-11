@@ -19,6 +19,7 @@ class IntegrationHubBufferProvider extends ServiceProvider
 
     public function register(): void
     {
+        $this->app->register(EventServiceProvider::class);
         $this->app->register(IntegrationHubProvider::class);
         $this->app->bind(ICanStartChecker::class, CanStartChecker::class);
         $this->app->bind(ISetNewSubsystem::class, SetNewSubsystem::class);
