@@ -35,6 +35,9 @@
     "laravel": {
       "providers": [
         "CBS\\IntegrationHub\\IntegrationHubBuffer\\Providers\\IntegrationHubBufferProvider"
+      ],
+      "dont-discover": [
+        "professionalweb/integration-hub-api"
       ]
     }
   }
