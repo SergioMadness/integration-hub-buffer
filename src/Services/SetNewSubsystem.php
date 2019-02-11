@@ -1,5 +1,6 @@
 <?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Services;
 
+use professionalweb\IntegrationHub\IntegrationHubDB\Models\Request;
 use CBS\IntegrationHub\IntegrationHubBuffer\Models\BufferSetNewOptions;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\EventData;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Services\Subsystem;
@@ -59,9 +60,11 @@ class SetNewSubsystem implements ISetNewSubsystem
      */
     public function process(EventData $eventData): EventData
     {
+        /** @var Request $model */
         $model = $this->getRequestRepository()->model($eventData->getId());
         if ($model !== null) {
             $model->setStatus(EventData::STATUS_NEW);
+            $model->setCurrentStep($model->getCurrentFlow(), 'start');
             $this->getRequestRepository()->save($model);
         }
         exit;
