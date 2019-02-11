@@ -15,7 +15,8 @@
   "require": {
     "php": ">=7.1.3",
     "illuminate/support": "5.*",
-    "professionalweb/integration-hub-bitrix24": "dev-develop"
+    "professionalweb/integration-hub-bitrix24": "dev-develop",
+    "professionalweb/integration-hub-api": "dev-develop"
   },
   "require-dev": {
   },
