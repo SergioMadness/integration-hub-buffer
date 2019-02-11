@@ -1,0 +1,8 @@
+<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Interfaces;
+
+use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Services\Subsystem;
+
+interface SetNewSubsystem extends Subsystem
+{
+    public const BUFFER_SET_NEW = 'buffer-set-new';
+}
