@@ -1,6 +1,6 @@
 <?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Providers;
 
-use professionalweb\IntegrationHub\Bitrix24\Listeners\SetNewListener;
+use CBS\IntegrationHub\IntegrationHubBuffer\Listeners\SetNewListener;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Events\EventToProcess;
 
