@@ -1,5 +1,6 @@
 <?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Services;
 
+use professionalweb\IntegrationHub\IntegrationHub\Interfaces\Models\Request;
 use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker as ICanStartChecker;
 
 /**
@@ -11,11 +12,20 @@ class CanStartChecker implements ICanStartChecker
     /**
      * Check it
      *
+     * @param array $data
+     *
      * @return bool
      */
-    public function check(): bool
+    public function check(array $data = []): bool
     {
         $interval = config('buffer.interval', '');
+        $conditions = config('buffer.filter', []);
+
+        foreach ($conditions as $key => $value) {
+            if (!isset($data[$key]) || $data[$key] != $value) {
+                return false;
+            }
+        }
 
         return $this->checkInterval($interval);
     }

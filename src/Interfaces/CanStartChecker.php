@@ -9,7 +9,9 @@ interface CanStartChecker
     /**
      * Check it
      *
+     * @param array $data
+     *
      * @return bool
      */
-    public function check(): bool;
+    public function check(array $data = []): bool;
 }

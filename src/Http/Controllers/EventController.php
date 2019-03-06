@@ -26,7 +26,7 @@ class EventController extends BaseEventController
      */
     protected function sendEvent(RequestModel $model): void
     {
-        if ($this->getStartChecker()->check()) {
+        if ($this->getStartChecker()->check($model->toArray())) {
             parent::sendEvent($model);
         }
     }
