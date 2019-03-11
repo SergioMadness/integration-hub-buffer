@@ -1,5 +1,7 @@
 <?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Http\Controllers;
 
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker;
 use professionalweb\IntegrationHub\IntegrationHubDB\Models\Request as RequestModel;
 use professionalweb\IntegrationHub\IntegrationHubDB\Repositories\RequestRepository;
@@ -19,6 +21,21 @@ class EventController extends BaseEventController
         parent::__construct($repository);
     }
 
+    public function store(Request $request): Response
+    {
+        $conditions = config('buffer.filter', []);
+        $data = $request->all();
+        if (!isset($data['auth'])) {
+            foreach ($conditions as $key => $value) {
+                if (!isset($data[$key]) || (\is_array($data[$key]) && !in_array($value, $data[$key])) || (!\is_array($data[$key]) && $data[$key] != $value)) {
+                    return response()->json($request->all());
+                }
+            }
+        }
+
+        return parent::store($request);
+    }
+
     /**
      * Send request
      *
@@ -26,7 +43,7 @@ class EventController extends BaseEventController
      */
     protected function sendEvent(RequestModel $model): void
     {
-        if ($this->getStartChecker()->check($model->toArray())) {
+        if (!isset($data['auth']) || $this->getStartChecker()->check()) {
             parent::sendEvent($model);
         }
     }

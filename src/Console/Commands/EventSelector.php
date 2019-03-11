@@ -35,7 +35,7 @@ class EventSelector extends Command
         $onlineQty = $bitrix24Service->filterOnline($userIdsToCheck);
         if (!empty($onlineQty) && $startChecker->check()) {
 //            do {
-            $collection = $repository->get(['status' => EventData::STATUS_NEW], ['id' => 'asc'], $onlineQty);
+            $collection = $repository->get(['status' => EventData::STATUS_NEW], ['id' => 'asc'], \count($onlineQty));
             $collection->each(function (EventData $model) {
                 $this->dispatch(
                     (new NewRequest($model))
