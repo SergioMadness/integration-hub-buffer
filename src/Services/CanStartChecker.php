@@ -22,7 +22,7 @@ class CanStartChecker implements ICanStartChecker
         $conditions = config('buffer.filter', []);
 
         foreach ($conditions as $key => $value) {
-            if (!isset($data[$key]) || $data[$key] != $value) {
+            if (!isset($data[$key]) || (\is_array($data[$key]) && !in_array($value, $data[$key])) || $data[$key] != $value) {
                 return false;
             }
         }
