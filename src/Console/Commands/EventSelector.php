@@ -30,12 +30,14 @@ class EventSelector extends Command
     {
 //        $offset = 0;
 //        $offsetNum = 100;
+        \Log::info($this->getName());
         $userIdsToCheck = config('buffer.managers', []);
         $bitrix24Service->setSettings(config('buffer.bitrix', []));
         $onlineQty = $bitrix24Service->filterOnline($userIdsToCheck);
         if (!empty($onlineQty) && $startChecker->check()) {
 //            do {
             $collection = $repository->get(['status' => EventData::STATUS_NEW], ['id' => 'asc'], \count($onlineQty));
+            \Log::info('New events: ' . $collection->count());
             $collection->each(function (EventData $model) {
                 $this->dispatch(
                     (new NewRequest($model))
@@ -45,6 +47,8 @@ class EventSelector extends Command
             });
 //                $offset += $offsetNum;
 //            } while ($collection->isNotEmpty());
+        } else {
+            \Log::info('');
         }
     }
 }

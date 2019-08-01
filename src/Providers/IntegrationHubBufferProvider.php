@@ -1,6 +1,7 @@
 <?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Console\Scheduling\Schedule;
 use CBS\IntegrationHub\IntegrationHubBuffer\Services\CanStartChecker;
 use CBS\IntegrationHub\IntegrationHubBuffer\Services\SetNewSubsystem;
 use CBS\IntegrationHub\IntegrationHubBuffer\Console\Command\EventSelector;
@@ -15,6 +16,12 @@ class IntegrationHubBufferProvider extends ServiceProvider
         $this->commands([EventSelector::class]);
 
         $this->loadRoutesFrom(__DIR__ . '/../routes/api.php');
+
+        $this->app->booted(function () {
+            /** @var Schedule $scheduler */
+            $scheduler = app(Schedule::class);
+            $scheduler->command('buffer:start')->everyTenMinutes()->withoutOverlapping();
+        });
     }
 
     public function register(): void

@@ -23,11 +23,12 @@ class EventController extends BaseEventController
 
     public function store(Request $request): Response
     {
+        \Log::info('buffer event controller', $request->all());
         $conditions = config('buffer.filter', []);
         $data = $request->all();
         if (!isset($data['auth'])) {
             foreach ($conditions as $key => $value) {
-                if (!isset($data[$key]) || (\is_array($data[$key]) && !in_array($value, $data[$key])) || (!\is_array($data[$key]) && $data[$key] != $value)) {
+                if (!isset($data[$key]) || (\is_array($value) && !in_array($data[$key], $value)) || (!\is_array($value) && $data[$key] != $value)) {
                     return response()->json($request->all());
                 }
             }
@@ -43,7 +44,7 @@ class EventController extends BaseEventController
      */
     protected function sendEvent(RequestModel $model): void
     {
-        if (!isset($data['auth']) || $this->getStartChecker()->check()) {
+        if ($this->getStartChecker()->check()) {
             parent::sendEvent($model);
         }
     }
