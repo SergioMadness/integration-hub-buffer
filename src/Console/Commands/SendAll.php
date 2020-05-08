@@ -17,7 +17,7 @@ class SendAll extends Command
      *
      * @var string
      */
-    protected $signature = 'buffer:start';
+    protected $signature = 'buffer:all';
 
     /**
      * The console command description.
