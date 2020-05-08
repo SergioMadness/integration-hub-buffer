@@ -1,11 +1,11 @@
 <?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker;
+use Illuminate\Http\Request;
+use professionalweb\IntegrationHub\IntegrationHub\Http\Controllers\EventController as BaseEventController;
 use professionalweb\IntegrationHub\IntegrationHubDB\Models\Request as RequestModel;
 use professionalweb\IntegrationHub\IntegrationHubDB\Repositories\RequestRepository;
-use professionalweb\IntegrationHub\IntegrationHub\Http\Controllers\EventController as BaseEventController;
+use Symfony\Component\HttpFoundation\Response;
 
 class EventController extends BaseEventController
 {
@@ -44,7 +44,8 @@ class EventController extends BaseEventController
      */
     protected function sendEvent(RequestModel $model): void
     {
-        if ($this->getStartChecker()->check()) {
+        \Log::info('send event data', $model->getData()['original'] ?? []);
+        if ($this->getStartChecker()->check($model->getData()['original'] ?? [])) {
             parent::sendEvent($model);
         }
     }

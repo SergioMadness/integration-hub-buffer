@@ -2,6 +2,7 @@
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Console\Scheduling\Schedule;
+use CBS\IntegrationHub\IntegrationHubBuffer\Console\Command\SendAll;
 use CBS\IntegrationHub\IntegrationHubBuffer\Services\CanStartChecker;
 use CBS\IntegrationHub\IntegrationHubBuffer\Services\SetNewSubsystem;
 use CBS\IntegrationHub\IntegrationHubBuffer\Console\Command\EventSelector;
@@ -13,7 +14,7 @@ class IntegrationHubBufferProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        $this->commands([EventSelector::class]);
+        $this->commands([EventSelector::class, SendAll::class]);
 
         $this->loadRoutesFrom(__DIR__ . '/../routes/api.php');
 
