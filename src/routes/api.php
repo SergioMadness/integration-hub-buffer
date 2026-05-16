@@ -1,11 +1,16 @@
 <?php
 
-Route::group(['prefix' => 'api/v1', 'middleware' => ['api'], 'namespace' => 'CBS\IntegrationHub\IntegrationHubBuffer\Http\Controllers'], function () {
-    Route::group(['middleware' => ['auth']], function () {
-        Route::post('/events', 'EventController@store');
+declare(strict_types=1);
+
+use Illuminate\Support\Facades\Route;
+use CBS\IntegrationHub\IntegrationHubBuffer\Http\Controllers\EventController;
+
+Route::group(['prefix' => 'api/v1', 'middleware' => ['api']], static function (): void {
+    Route::group(['middleware' => ['auth']], static function (): void {
+        Route::post('/events', [EventController::class, 'store']);
     });
 
-    Route::group(['middleware' => ['b2bAuth']], function () {
-        Route::post('events', 'EventController@store');
+    Route::group(['middleware' => ['b2bAuth']], static function (): void {
+        Route::post('events', [EventController::class, 'store']);
     });
 });

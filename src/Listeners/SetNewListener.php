@@ -1,4 +1,8 @@
-<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Listeners;
+<?php
+
+declare(strict_types=1);
+
+namespace CBS\IntegrationHub\IntegrationHubBuffer\Listeners;
 
 use CBS\IntegrationHub\IntegrationHubBuffer\Services\SetNewSubsystem;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Events\EventToProcess;

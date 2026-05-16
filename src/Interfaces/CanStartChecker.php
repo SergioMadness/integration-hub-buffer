@@ -1,4 +1,8 @@
-<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Interfaces;
+<?php
+
+declare(strict_types=1);
+
+namespace CBS\IntegrationHub\IntegrationHubBuffer\Interfaces;
 
 /**
  * Interface for service to check can we start to
@@ -8,10 +12,6 @@ interface CanStartChecker
 {
     /**
      * Check it
-     *
-     * @param array $data
-     *
-     * @return bool
      */
     public function check(array $data = []): bool;
 }

@@ -1,4 +1,8 @@
-<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Services;
+<?php
+
+declare(strict_types=1);
+
+namespace CBS\IntegrationHub\IntegrationHubBuffer\Services;
 
 use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker as ICanStartChecker;
 
@@ -10,10 +14,6 @@ class CanStartChecker implements ICanStartChecker
 {
     /**
      * Check it
-     *
-     * @param array $data
-     *
-     * @return bool
      */
     public function check(array $data = []): bool
     {
@@ -28,10 +28,6 @@ class CanStartChecker implements ICanStartChecker
 
     /**
      * Check interval
-     *
-     * @param string $interval
-     *
-     * @return bool
      */
     protected function checkInterval(string $interval): bool
     {

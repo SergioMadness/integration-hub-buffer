@@ -1,12 +1,16 @@
-<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Services;
+<?php
+
+declare(strict_types=1);
+
+namespace CBS\IntegrationHub\IntegrationHubBuffer\Services;
 
 use professionalweb\IntegrationHub\IntegrationHubDB\Models\Request;
 use CBS\IntegrationHub\IntegrationHubBuffer\Models\BufferSetNewOptions;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\EventData;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Services\Subsystem;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Models\ProcessOptions;
-use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Models\SubsystemOptions;
 use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\SetNewSubsystem as ISetNewSubsystem;
+use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Models\SubsystemOptions;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Repositories\RequestRepository;
 
 class SetNewSubsystem implements ISetNewSubsystem
@@ -29,10 +33,6 @@ class SetNewSubsystem implements ISetNewSubsystem
 
     /**
      * Set options with values
-     *
-     * @param ProcessOptions $options
-     *
-     * @return Subsystem
      */
     public function setProcessOptions(ProcessOptions $options): Subsystem
     {
@@ -43,8 +43,6 @@ class SetNewSubsystem implements ISetNewSubsystem
 
     /**
      * Get available options
-     *
-     * @return SubsystemOptions
      */
     public function getAvailableOptions(): SubsystemOptions
     {
@@ -53,10 +51,6 @@ class SetNewSubsystem implements ISetNewSubsystem
 
     /**
      * Process event data
-     *
-     * @param EventData $eventData
-     *
-     * @return EventData
      */
     public function process(EventData $eventData): EventData
     {
@@ -70,17 +64,12 @@ class SetNewSubsystem implements ISetNewSubsystem
         exit;
     }
 
-    /**
-     * @return RequestRepository
-     */
     public function getRequestRepository(): RequestRepository
     {
         return $this->requestRepository;
     }
 
     /**
-     * @param RequestRepository $requestRepository
-     *
      * @return SetNewSubsystem
      */
     public function setRequestRepository(RequestRepository $requestRepository): self

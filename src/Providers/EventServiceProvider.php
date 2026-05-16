@@ -1,4 +1,8 @@
-<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Providers;
+<?php
+
+declare(strict_types=1);
+
+namespace CBS\IntegrationHub\IntegrationHubBuffer\Providers;
 
 use CBS\IntegrationHub\IntegrationHubBuffer\Listeners\SetNewListener;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;

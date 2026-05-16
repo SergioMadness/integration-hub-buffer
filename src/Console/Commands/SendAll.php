@@ -1,5 +1,10 @@
-<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Console\Command;
+<?php
 
+declare(strict_types=1);
+
+namespace CBS\IntegrationHub\IntegrationHubBuffer\Console\Commands;
+
+use Log;
 use Illuminate\Console\Command;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker;
@@ -30,18 +35,22 @@ class SendAll extends Command
     {
         $offset = 0;
         $offsetNum = 100;
-        \Log::info($this->getName());
+        Log::info($this->getName());
 
         do {
-            $collection = $repository->get(['status' => EventData::STATUS_NEW], ['id' => 'asc'], $offsetNum, $offset);
-            \Log::info('New events: ' . $collection->count());
-            $collection->each(function (EventData $model) {
+            $collection = $repository->get(['status' => EventData::STATUS_NEW, ['created_at', '>=', '2021-01-01']], ['created_at' => 'desc'], $offsetNum, $offset);
+            $progressBar = $this->getOutput()->createProgressBar($collection->count());
+            Log::info('New events: ' . $collection->count());
+            $this->line('New events: ' . $collection->count());
+            $collection->each(function (EventData $model) use ($progressBar) {
                 $this->dispatch(
                     (new NewRequest($model))
-                        ->onConnection(config('integration-hub.new-event-connection'))
-                        ->onQueue(config('integration-hub.new-event-queue'))
+                        ->onConnection('redis')
+                        ->onQueue('buffer')
                 );
+                $progressBar->advance();
             });
+            $progressBar->finish();
             $offset += $offsetNum;
         } while ($collection->isNotEmpty());
     }

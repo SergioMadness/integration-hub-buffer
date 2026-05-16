@@ -1,4 +1,8 @@
-<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Interfaces;
+<?php
+
+declare(strict_types=1);
+
+namespace CBS\IntegrationHub\IntegrationHubBuffer\Interfaces;
 
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Services\Subsystem;
 

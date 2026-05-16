@@ -1,5 +1,10 @@
-<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Console\Command;
+<?php
 
+declare(strict_types=1);
+
+namespace CBS\IntegrationHub\IntegrationHubBuffer\Console\Commands;
+
+use Log;
 use Illuminate\Console\Command;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker;
@@ -7,6 +12,7 @@ use professionalweb\IntegrationHub\Bitrix24\Interfaces\Bitrix24Service;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Jobs\NewRequest;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\EventData;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Repositories\RequestRepository;
+use function count;
 
 class EventSelector extends Command
 {
@@ -30,14 +36,14 @@ class EventSelector extends Command
     {
 //        $offset = 0;
 //        $offsetNum = 100;
-        \Log::info($this->getName());
+        Log::info($this->getName());
         $userIdsToCheck = config('buffer.managers', []);
         $bitrix24Service->setSettings(config('buffer.bitrix', []));
         $onlineQty = $bitrix24Service->filterOnline($userIdsToCheck);
         if (!empty($onlineQty) && $startChecker->check()) {
 //            do {
-            $collection = $repository->get(['status' => EventData::STATUS_NEW], ['id' => 'asc'], \count($onlineQty));
-            \Log::info('New events: ' . $collection->count());
+            $collection = $repository->get(['status' => EventData::STATUS_NEW], ['id' => 'asc'], count($onlineQty));
+            Log::info('New events: ' . $collection->count());
             $collection->each(function (EventData $model) {
                 $this->dispatch(
                     (new NewRequest($model))
@@ -48,7 +54,7 @@ class EventSelector extends Command
 //                $offset += $offsetNum;
 //            } while ($collection->isNotEmpty());
         } else {
-            \Log::info('');
+            Log::info('');
         }
     }
 }

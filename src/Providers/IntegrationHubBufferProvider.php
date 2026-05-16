@@ -1,4 +1,8 @@
-<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Providers;
+<?php
+
+declare(strict_types=1);
+
+namespace CBS\IntegrationHub\IntegrationHubBuffer\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Console\Scheduling\Schedule;
@@ -18,7 +22,7 @@ class IntegrationHubBufferProvider extends ServiceProvider
 
         $this->loadRoutesFrom(__DIR__ . '/../routes/api.php');
 
-        $this->app->booted(function () {
+        $this->app->booted(static function (): void {
             /** @var Schedule $scheduler */
             $scheduler = app(Schedule::class);
             $scheduler->command('buffer:start')->everyTenMinutes()->withoutOverlapping();

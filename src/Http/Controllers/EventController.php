@@ -1,11 +1,17 @@
-<?php namespace CBS\IntegrationHub\IntegrationHubBuffer\Http\Controllers;
+<?php
 
-use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker;
+declare(strict_types=1);
+
+namespace CBS\IntegrationHub\IntegrationHubBuffer\Http\Controllers;
+
+use Log;
 use Illuminate\Http\Request;
-use professionalweb\IntegrationHub\IntegrationHub\Http\Controllers\EventController as BaseEventController;
+use Symfony\Component\HttpFoundation\Response;
+use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker;
 use professionalweb\IntegrationHub\IntegrationHubDB\Models\Request as RequestModel;
 use professionalweb\IntegrationHub\IntegrationHubDB\Repositories\RequestRepository;
-use Symfony\Component\HttpFoundation\Response;
+use professionalweb\IntegrationHub\IntegrationHub\Http\Controllers\EventController as BaseEventController;
+use function is_array;
 
 class EventController extends BaseEventController
 {
@@ -23,12 +29,12 @@ class EventController extends BaseEventController
 
     public function store(Request $request): Response
     {
-        \Log::info('buffer event controller', $request->all());
+        Log::info('buffer event controller', $request->all());
         $conditions = config('buffer.filter', []);
         $data = $request->all();
         if (!isset($data['auth'])) {
             foreach ($conditions as $key => $value) {
-                if (!isset($data[$key]) || (\is_array($value) && !in_array($data[$key], $value)) || (!\is_array($value) && $data[$key] != $value)) {
+                if (!isset($data[$key]) || (is_array($value) && !in_array($data[$key], $value)) || (!is_array($value) && $data[$key] != $value)) {
                     return response()->json($request->all());
                 }
             }
@@ -39,28 +45,21 @@ class EventController extends BaseEventController
 
     /**
      * Send request
-     *
-     * @param RequestModel $model
      */
     protected function sendEvent(RequestModel $model): void
     {
-        \Log::info('send event data', $model->getData()['original'] ?? []);
+        Log::info('send event data', $model->getData()['original'] ?? []);
         if ($this->getStartChecker()->check($model->getData()['original'] ?? [])) {
             parent::sendEvent($model);
         }
     }
 
-    /**
-     * @return CanStartChecker
-     */
     public function getStartChecker(): CanStartChecker
     {
         return $this->startChecker;
     }
 
     /**
-     * @param CanStartChecker $startChecker
-     *
      * @return EventController
      */
     public function setStartChecker(CanStartChecker $startChecker): self
