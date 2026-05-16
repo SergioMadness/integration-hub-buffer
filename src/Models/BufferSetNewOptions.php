@@ -2,13 +2,12 @@
 
 declare(strict_types=1);
 
-namespace CBS\IntegrationHub\IntegrationHubBuffer\Models;
+namespace professionalweb\IntegrationHub\IntegrationHubBuffer\Models;
 
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Models\SubsystemOptions;
 
 /**
  * Subsystem options
- * @package professionalweb\IntegrationHub\Bitrix24\Models
  */
 class BufferSetNewOptions implements SubsystemOptions
 {

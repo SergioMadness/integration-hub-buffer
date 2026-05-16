@@ -2,13 +2,12 @@
 
 declare(strict_types=1);
 
-namespace CBS\IntegrationHub\IntegrationHubBuffer\Services;
+namespace professionalweb\IntegrationHub\IntegrationHubBuffer\Services;
 
-use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker as ICanStartChecker;
+use professionalweb\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker as ICanStartChecker;
 
 /**
  * Service to check start availability
- * @package CBS\IntegrationHub\IntegrationHubBuffer\Services
  */
 class CanStartChecker implements ICanStartChecker
 {

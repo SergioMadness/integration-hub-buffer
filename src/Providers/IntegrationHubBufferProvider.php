@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace CBS\IntegrationHub\IntegrationHubBuffer\Providers;
+namespace professionalweb\IntegrationHub\IntegrationHubBuffer\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Console\Scheduling\Schedule;
-use CBS\IntegrationHub\IntegrationHubBuffer\Console\Command\SendAll;
-use CBS\IntegrationHub\IntegrationHubBuffer\Services\CanStartChecker;
-use CBS\IntegrationHub\IntegrationHubBuffer\Services\SetNewSubsystem;
-use CBS\IntegrationHub\IntegrationHubBuffer\Console\Command\EventSelector;
+use professionalweb\IntegrationHub\IntegrationHubBuffer\Console\Commands\SendAll;
+use professionalweb\IntegrationHub\IntegrationHubBuffer\Services\CanStartChecker;
+use professionalweb\IntegrationHub\IntegrationHubBuffer\Services\SetNewSubsystem;
 use professionalweb\IntegrationHub\IntegrationHub\Providers\IntegrationHubProvider;
-use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker as ICanStartChecker;
-use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\SetNewSubsystem as ISetNewSubsystem;
+use professionalweb\IntegrationHub\IntegrationHubBuffer\Console\Commands\EventSelector;
+use professionalweb\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker as ICanStartChecker;
+use professionalweb\IntegrationHub\IntegrationHubBuffer\Interfaces\SetNewSubsystem as ISetNewSubsystem;
 
 class IntegrationHubBufferProvider extends ServiceProvider
 {

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace CBS\IntegrationHub\IntegrationHubBuffer\Console\Commands;
+namespace professionalweb\IntegrationHub\IntegrationHubBuffer\Console\Commands;
 
 use Log;
 use Illuminate\Console\Command;
 use Illuminate\Foundation\Bus\DispatchesJobs;
-use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker;
+use professionalweb\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker;
 use professionalweb\IntegrationHub\Bitrix24\Interfaces\Bitrix24Service;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Jobs\NewRequest;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\EventData;

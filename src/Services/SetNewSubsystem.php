@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace CBS\IntegrationHub\IntegrationHubBuffer\Services;
+namespace professionalweb\IntegrationHub\IntegrationHubBuffer\Services;
 
 use professionalweb\IntegrationHub\IntegrationHubDB\Models\Request;
-use CBS\IntegrationHub\IntegrationHubBuffer\Models\BufferSetNewOptions;
+use professionalweb\IntegrationHub\IntegrationHubBuffer\Models\BufferSetNewOptions;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\EventData;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Services\Subsystem;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Models\ProcessOptions;
-use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\SetNewSubsystem as ISetNewSubsystem;
+use professionalweb\IntegrationHub\IntegrationHubBuffer\Interfaces\SetNewSubsystem as ISetNewSubsystem;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Models\SubsystemOptions;
 use professionalweb\IntegrationHub\IntegrationHubCommon\Interfaces\Repositories\RequestRepository;
 
@@ -69,9 +69,6 @@ class SetNewSubsystem implements ISetNewSubsystem
         return $this->requestRepository;
     }
 
-    /**
-     * @return SetNewSubsystem
-     */
     public function setRequestRepository(RequestRepository $requestRepository): self
     {
         $this->requestRepository = $requestRepository;

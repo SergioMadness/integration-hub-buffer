@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace CBS\IntegrationHub\IntegrationHubBuffer\Http\Controllers;
+namespace professionalweb\IntegrationHub\IntegrationHubBuffer\Http\Controllers;
 
 use Log;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use CBS\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker;
+use professionalweb\IntegrationHub\IntegrationHubBuffer\Interfaces\CanStartChecker;
 use professionalweb\IntegrationHub\IntegrationHubDB\Models\Request as RequestModel;
 use professionalweb\IntegrationHub\IntegrationHubDB\Repositories\RequestRepository;
 use professionalweb\IntegrationHub\IntegrationHub\Http\Controllers\EventController as BaseEventController;
