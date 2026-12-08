@@ -34,27 +34,26 @@ class EventSelector extends Command
 
     public function handle(RequestRepository $repository, CanStartChecker $startChecker, Bitrix24Service $bitrix24Service): void
     {
-//        $offset = 0;
-//        $offsetNum = 100;
-        Log::info($this->getName());
-        $userIdsToCheck = config('buffer.managers', []);
-        $bitrix24Service->setSettings(config('buffer.bitrix', []));
-        $onlineQty = $bitrix24Service->filterOnline($userIdsToCheck);
-        if (!empty($onlineQty) && $startChecker->check()) {
-//            do {
-            $collection = $repository->get(['status' => EventData::STATUS_NEW], ['id' => 'asc'], count($onlineQty));
-            Log::info('New events: ' . $collection->count());
-            $collection->each(function (EventData $model) {
-                $this->dispatch(
-                    (new NewRequest($model))
-                        ->onConnection(config('integration-hub.new-event-connection'))
-                        ->onQueue(config('integration-hub.new-event-queue'))
-                );
-            });
-//                $offset += $offsetNum;
-//            } while ($collection->isNotEmpty());
-        } else {
-            Log::info('');
+        if (!$startChecker->check()) {
+            return;
         }
+        $limit = 100;
+        if (config('buffer.capacity_checks', true)) {
+            $bitrix24Service->setSettings(config('buffer.bitrix', []));
+            $limit = count($bitrix24Service->filterOnline(config('buffer.managers', [])));
+            if (!$limit) {
+                return;
+            }
+        }
+
+        $collection = $repository->get(['status' => EventData::STATUS_NEW], ['id' => 'asc'], $limit);
+        Log::info('New events: ' . $collection->count());
+        $collection->each(function (EventData $model) {
+            $this->dispatch(
+                (new NewRequest($model))
+                    ->onConnection(config('integration-hub.new-event-connection'))
+                    ->onQueue(config('integration-hub.new-event-queue'))
+            );
+        });
     }
 }
